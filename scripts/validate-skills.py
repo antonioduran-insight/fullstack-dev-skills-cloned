@@ -1050,6 +1050,16 @@ class WorkflowDefinitionChecker:
     name = "workflow-definition"
 
     def check(self, base_path: Path) -> list[ValidationIssue]:
+        if not HAS_PYYAML:
+            return [
+                ValidationIssue(
+                    skill="__workflow__",
+                    check=self.name,
+                    severity=Severity.WARNING,
+                    message="PyYAML not installed; skipping workflow definition validation",
+                )
+            ]
+
         issues = []
         commands_dir = base_path / COMMANDS_DIR_WORKFLOW
 
@@ -1285,6 +1295,16 @@ class ManifestDagChecker:
     name = "manifest-dag"
 
     def check(self, base_path: Path) -> list[ValidationIssue]:
+        if not HAS_PYYAML:
+            return [
+                ValidationIssue(
+                    skill="__manifest__",
+                    check=self.name,
+                    severity=Severity.WARNING,
+                    message="PyYAML not installed; skipping workflow manifest validation",
+                )
+            ]
+
         issues = []
         manifest_path = base_path / MANIFEST_FILE
 
